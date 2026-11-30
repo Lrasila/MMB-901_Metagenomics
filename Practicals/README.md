@@ -336,7 +336,7 @@ seqkit seq -m 1000 contigs.fasta > filtered_contigs.fasta
 
 Instead of manual binning, we will use automatic binning software to reconstruct some of the original genomes (metagenome-assembled genomes, MAGs) in our donor samples.  
 There are several different tools for automated binning and they all perform very differently (as you probably read in the blog post).  
-The programs we will use are [Metabat](LINK) and [Semibin2](https://github.com/BigDataBiology/SemiBin). Both use the differential coverage information and the sequence composition of the contigs as the basis to cluster them into bins.  
+The programs we will use are [Metabat](https://bitbucket.org/berkeleylab/metabat/src/master/) and [Semibin2](https://github.com/BigDataBiology/SemiBin). Both use the differential coverage information and the sequence composition of the contigs as the basis to cluster them into bins.  
 There's also a [´omics vocabulary](https://anvio.org/vocabulary/), that can help you to understand some key terms and concepts in microbial 'omics.  
 
 ### Mapping
