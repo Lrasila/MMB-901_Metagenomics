@@ -600,7 +600,7 @@ There are many different tools for predicting viral contigs from metagenomes. In
 __How does geNomad identify viral sequences?__
 Check from the publication [Camargo, A.P., Roux, S., Schulz, F. et al. Identification of mobile genetic elements with geNomad. Nat Biotechnol 42, 1303–1312 (2024)](https://www.nature.com/articles/s41587-023-01953-y)  
 
-Good documentation also [here](https://portal.nersc.gov/genomad/pipeline.html)
+Good documentation also [here](https://portal.nersc.gov/genomad/pipeline.html).
 
 We will run geNomad on the high-quality bins to identify putative proviral sequences. Since geNomad generates a separate output directory for each input FASTA file, we will first concatenate all bin FASTA files into a single file to obtain a unified output.  
 __To preserve information about the original bin assignments__, we will add a bin-specific prefix to each contig header before combining the files. (This can be run in the login node.)
@@ -635,7 +635,7 @@ geNomad searches a big database of protein profiles which takes up a lot of memo
 #SBATCH --job-name=genomad
 #SBATCH --output=00_LOGS/%x-%j.out
 #SBATCH --error=00_LOGS/%x-%j.err
-#SBATCH --time=1:30:00
+#SBATCH --time=00:45:00
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=8
@@ -706,7 +706,9 @@ We will assess the quality and completeness of viral contigs identified by geNom
 * How does CheckV predict the quality?  
 
 Check from the publication [Nayfach, S., Camargo, A.P., Schulz, F. et al. CheckV assesses the quality and completeness of metagenome-assembled viral genomes. Nat Biotechnol 39, 578–585 (2021)](https://www.nature.com/articles/s41587-020-00774-7)  
-Note that CheckV needs its database, which is already downloaded to `/scratch/project_2022405/DATABASES/`  
+
+Note that CheckV needs its database, which is already downloaded to `/scratch/project_2022405/DATABASES/`.
+
 Run CheckV interactively or using a batch script following the script below.  
 You need: 8G memory and 8 CPU. Running CheckV will only take a few minutes.
 
