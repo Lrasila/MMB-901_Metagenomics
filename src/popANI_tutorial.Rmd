@@ -1,8 +1,8 @@
 ---
-title: "Donor vs FMT and donor vs placebo: popANI"
+  title: "Donor vs FMT and donor vs placebo: popANI"
 output: html_document
 ---
-
+  
 This tutorial shows how to plot how similar a donor's genome is to recipient
 samples, using an inStrain `compare` output. Each point is one donor-recipient pair.
 
@@ -20,13 +20,16 @@ library(tidyverse)
 setwd("PATH_TO_COURSE_FOLDER")  # change to your course folder
 
 meta <- read_tsv("doc/metadata.txt", show_col_types = FALSE)
-cmp  <- read_tsv("bin.261-compare_genomeWide_compare.tsv", show_col_types = FALSE) # add the correct path and filename. 
+cmp <- read_tsv("PATH_TO_COURSE_FOLDER/compare_genomeWide_compare.tsv", show_col_types = FALSE)
+taxonomy <- read_tsv("PATH_TO_COURSE_FOLDER//gtdbtk.bac120.summary.tsv", show_col_types = FALSE)
+
 ```
 
 ## Clean up
 
-Sample names in the compare file end with `.sorted.bam`, but metadata names do not.
-So we strip the suffix and also classify each sample as donor or recipient (both FMT and placebo).  
+Sample names in the compare file end with .sorted.bam, but metadata names do not. We therefore remove the suffix and classify each sample as donor or recipient (both FMT and placebo). 
+
+We also extract species names from the GTDB-Tk taxonomic classification and adjust the bin identifiers to match those in the inStrain comparison file. Finally, we merge the taxonomy with the comparison data using the bin identifiers, retaining all original comparisons.
 
 ```{r clean}
 cmp <- cmp |>
@@ -36,6 +39,13 @@ cmp <- cmp |>
 meta <- meta |>
   mutate(run = str_remove(run, "\\.sorted\\.bam$"),
          type = if_else(participant_type == "donor", "donor", "recipient"))
+
+taxonomy <- taxonomy |>
+  mutate(genome = paste0(user_genome, ".fa"), species = str_remove(str_extract(classification, "s__[^;]*"), "s__")
+  ) |>
+  select(genome, classification, species)
+
+cmp <- dplyr::left_join(cmp, taxonomy, by = "genome")
 
 ```
 
@@ -97,6 +107,23 @@ dr |>
           panel.grid.major.x = element_blank())
 
 graphics.off()
+```
+
+```{r heatmap}
+dr |>
+  group_by(genome, species, group, timepoint) |>
+  summarise(mean_popANI = mean(popANI_pct, na.rm = TRUE), .groups = "drop") |>
+  ggplot(aes(x = timepoint, y = paste(genome, species, sep = " | "), fill = mean_popANI)) +
+  geom_tile(colour = "white") +
+  facet_wrap(~ group) +
+  scale_fill_viridis_c(name = "Mean popANI (%)") +
+  labs(title = "Genetic similarity to the DF16 donor", x = "Timepoint", y = "Bin and species",
+    caption = "Each tile represents the mean popANI (%) between DF16 donor samples\nand recipient samples for a specific bin, treatment group and timepoint.") +
+  theme_minimal(base_size = 13) +
+  theme(panel.grid = element_blank(),
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    plot.caption = element_text(hjust = 0))
+  
 ```
 
 ## Notes

@@ -600,7 +600,7 @@ There are many different tools for predicting viral contigs from metagenomes. In
 __How does geNomad identify viral sequences?__
 Check from the publication [Camargo, A.P., Roux, S., Schulz, F. et al. Identification of mobile genetic elements with geNomad. Nat Biotechnol 42, 1303–1312 (2024)](https://www.nature.com/articles/s41587-023-01953-y)  
 
-Good documentation also [here](https://portal.nersc.gov/genomad/pipeline.html)
+Good documentation also [here](https://portal.nersc.gov/genomad/pipeline.html).
 
 We will run geNomad on the high-quality bins to identify putative proviral sequences. Since geNomad generates a separate output directory for each input FASTA file, we will first concatenate all bin FASTA files into a single file to obtain a unified output.  
 __To preserve information about the original bin assignments__, we will add a bin-specific prefix to each contig header before combining the files. (This can be run in the login node.)
@@ -635,7 +635,7 @@ geNomad searches a big database of protein profiles which takes up a lot of memo
 #SBATCH --job-name=genomad
 #SBATCH --output=00_LOGS/%x-%j.out
 #SBATCH --error=00_LOGS/%x-%j.err
-#SBATCH --time=1:30:00
+#SBATCH --time=00:45:00
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=8
@@ -706,7 +706,9 @@ We will assess the quality and completeness of viral contigs identified by geNom
 * How does CheckV predict the quality?  
 
 Check from the publication [Nayfach, S., Camargo, A.P., Schulz, F. et al. CheckV assesses the quality and completeness of metagenome-assembled viral genomes. Nat Biotechnol 39, 578–585 (2021)](https://www.nature.com/articles/s41587-020-00774-7)  
-Note that CheckV needs its database, which is already downloaded to `/scratch/project_2022405/DATABASES/`  
+
+Note that CheckV needs its database, which is already downloaded to `/scratch/project_2022405/DATABASES/`.
+
 Run CheckV interactively or using a batch script following the script below.  
 You need: 8G memory and 8 CPU. Running CheckV will only take a few minutes.
 
@@ -746,13 +748,13 @@ Explore the output, especially the summary file `quality_summary.tsv`:
 
 * How many proviruses are predicted by CheckV? Compare those results with the geNomad predictions. Any new proviruses compared to geNomad predictions?
 
-You can count proviral contigs from the `provirus.fna` created by CheckV:
+You can count number of proviral contigs identified by CheckV using:
 
 ```bash
-grep -c "^>" path-to/proviruses.fna
+cut -f3 path-to/quality_summary.tsv | grep -c 'Yes'
 ```
 
-We used the geNomad `.fna` output as input for CheckV. However, geNomad has already identified some proviral sequences, trimmed their host-derived flanking regions and renamed the contigs to include "provirus" tag. When running CheckV, it separates predicted viral genomes into `virus.fna` and `provirus.fna` based on whether flanking bacterial sequence is detected. However, CheckV may fail to identify some proviral sequences if geNomad has already removed most or all of the flanking bacterial genome.  
+We used the geNomad `*virus.fna` output as input for CheckV. However, geNomad has already identified some proviral sequences and trimmed their host-derived flanking regions and renamed the contigs to include "provirus" tag. When running CheckV, it separates predicted viral genomes into `virus.fna` and `provirus.fna` based on whether flanking bacterial sequence is detected. However, CheckV may fail to identify some proviral sequences if geNomad has already removed most or all of the flanking bacterial genome.  
 
 __To ensure all the prophage predictions are retained__, we need to concatenate the two FASTA files into a single file containing all viral sequences:
 
@@ -787,6 +789,7 @@ In this course, we won't filter any viral contigs to keep things simple enough.
 ### DefenseFinder
 
 Now we can screen proviral sequences for anti-phage system genes using [DefenseFinder](https://github.com/mdmparis/defense-finder).  
+
 Run DefenseFinder interactively (4CPU, 8G and 30 min). Remember to call `export PATH="/projappl/project_2022405/defense-finder-3.0.0/bin:$PATH"`.  
 Check out the tool's documentation on GitHub and then run the following command:
 
@@ -810,7 +813,9 @@ cut -f3 07_PHAGES/DEFENSE_FINDER/all_viruses_defense_finder_genes.tsv
 ```
 
 You can look for the descriptions of these genes in [DefenseFinder Wiki](https://defensefinder.mdmlab.fr/wiki/). Find _List of defense systems_ on the website to look up a specific system.  
+
 These hits come from prophages predicted in bacterial bins, so every gene has an identifiable host genome (from GTDB-Tk we did before).  
+
 Keep in mind that the tools we used have modified the contig names in some steps (i.e. geNomad & CheckV).  
 Print out the (unique) contig names with hits:
 
@@ -821,6 +826,7 @@ tail -n +2 07_PHAGES/DEFENSE_FINDER/all_viruses_defense_finder_genes.tsv | cut -
 Trace back their taxonomy from the GTDB-Tk output.
 
 `-->` When you later determine which strains engrafted, compare the lists and ask whether prophage-encoded genes could have contributed.
+
 
 ## Strain engraftment with inStrain
 
