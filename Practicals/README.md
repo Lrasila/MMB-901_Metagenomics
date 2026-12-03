@@ -635,7 +635,7 @@ geNomad searches a big database of protein profiles which takes up a lot of memo
 #SBATCH --job-name=genomad
 #SBATCH --output=00_LOGS/%x-%j.out
 #SBATCH --error=00_LOGS/%x-%j.err
-#SBATCH --time=1:30:00
+#SBATCH --time=00:30:00
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=8
