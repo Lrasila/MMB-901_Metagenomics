@@ -752,7 +752,7 @@ You can count proviral contigs from the `provirus.fna` created by CheckV:
 grep -c "^>" path-to/proviruses.fna
 ```
 
-We used the geNomad `.fna` output as input for CheckV. However, geNomad has already identified some proviral sequences and trimmed their host-derived flanking regions and renamed the contigs to include "provirus" tag. When running CheckV, it separates predicted viral genomes into `virus.fna` and `provirus.fna` based on whether flanking bacterial sequence is detected. However, CheckV may fail to identify some proviral sequences if geNomad has already removed most or all of the flanking bacterial genome.  
+We used the geNomad `.fna` output as input for CheckV. However, geNomad has already identified some proviral sequences, trimmed their host-derived flanking regions and renamed the contigs to include "provirus" tag. When running CheckV, it separates predicted viral genomes into `virus.fna` and `provirus.fna` based on whether flanking bacterial sequence is detected. However, CheckV may fail to identify some proviral sequences if geNomad has already removed most or all of the flanking bacterial genome.  
 
 __To ensure all the prophage predictions are retained__, we need to concatenate the two FASTA files into a single file containing all viral sequences:
 
