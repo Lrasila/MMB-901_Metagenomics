@@ -746,10 +746,10 @@ Explore the output, especially the summary file `quality_summary.tsv`:
 
 * How many proviruses are predicted by CheckV? Compare those results with the geNomad predictions. Any new proviruses compared to geNomad predictions?
 
-You can count proviral contigs from the `provirus.fna` created by CheckV:
+You can count number of proviral contigs identified by CheckV using:
 
 ```bash
-grep -c "^>" path-to/proviruses.fna
+cut -f3 path-to/quality_summary.tsv | grep -c 'Yes'
 ```
 
 We used the geNomad `.fna` output as input for CheckV. However, geNomad has already identified some proviral sequences and trimmed their host-derived flanking regions and renamed the contigs to include "provirus" tag. When running CheckV, it separates predicted viral genomes into `virus.fna` and `provirus.fna` based on whether flanking bacterial sequence is detected. However, CheckV may fail to identify some proviral sequences if geNomad has already removed most or all of the flanking bacterial genome.  
