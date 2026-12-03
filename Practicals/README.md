@@ -827,7 +827,6 @@ Trace back their taxonomy from the GTDB-Tk output.
 
 `-->` When you later determine which strains engrafted, compare the lists and ask whether prophage-encoded genes could have contributed.
 
-
 ## Strain engraftment with inStrain
 
 The next step is to determine the strain engraftment of the donor MAGs to a few selected recipients.  
