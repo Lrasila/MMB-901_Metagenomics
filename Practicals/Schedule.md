@@ -55,8 +55,8 @@
 
 | Time | Description | Link |
 | --- | --- | -- |
-| 10-11 | Viral metagenomics intro | XXX |
-| 11-12 | Viral metagenomics | XXX |
+| 10-11 | Viral metagenomics intro | [Slides](../lectures/08_Viral_metagenomics_2026.pdf)|
+| 11-12 | Viral metagenomics | [Instructions](README.md#viral-metagenomics) |
 | 12-13 | Lunch break | :plate_with_cutlery: |
 | 13-15 | Viral metagenomics | [Instructions](README.md#viral-metagenomics) |
 | 15-16 | Self-assesment | In Moodle |
