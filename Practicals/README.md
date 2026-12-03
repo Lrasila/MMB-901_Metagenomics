@@ -789,6 +789,7 @@ In this course, we won't filter any viral contigs to keep things simple enough.
 ### DefenseFinder
 
 Now we can screen proviral sequences for anti-phage system genes using [DefenseFinder](https://github.com/mdmparis/defense-finder).  
+
 Run DefenseFinder interactively (4CPU, 8G and 30 min). Remember to call `export PATH="/projappl/project_2022405/defense-finder-3.0.0/bin:$PATH"`.  
 Check out the tool's documentation on GitHub and then run the following command:
 
@@ -812,7 +813,9 @@ cut -f3 07_PHAGES/DEFENSE_FINDER/all_viruses_defense_finder_genes.tsv
 ```
 
 You can look for the descriptions of these genes in [DefenseFinder Wiki](https://defensefinder.mdmlab.fr/wiki/). Find _List of defense systems_ on the website to look up a specific system.  
+
 These hits come from prophages predicted in bacterial bins, so every gene has an identifiable host genome (from GTDB-Tk we did before).  
+
 Keep in mind that the tools we used have modified the contig names in some steps (i.e. geNomad & CheckV).  
 Print out the (unique) contig names with hits:
 
@@ -823,6 +826,7 @@ tail -n +2 07_PHAGES/DEFENSE_FINDER/all_viruses_defense_finder_genes.tsv | cut -
 Trace back their taxonomy from the GTDB-Tk output.
 
 `-->` When you later determine which strains engrafted, compare the lists and ask whether prophage-encoded genes could have contributed.
+
 
 ## Strain engraftment with inStrain
 
