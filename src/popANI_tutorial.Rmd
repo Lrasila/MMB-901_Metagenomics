@@ -41,11 +41,14 @@ meta <- meta |>
          type = if_else(participant_type == "donor", "donor", "recipient"))
 
 taxonomy <- taxonomy |>
-  mutate(genome = paste0(user_genome, ".fa"), species = str_remove(str_extract(classification, "s__[^;]*"), "s__")
-  ) |>
+  mutate(genome = paste0(user_genome, ".fa"),
+         species = str_remove(str_extract(classification, "s__[^;]*"), "s__"),
+         genome = str_remove(genome, "\\.fa$")) |>
   select(genome, classification, species)
 
-cmp <- dplyr::left_join(cmp, taxonomy, by = "genome")
+cmp <- cmp |>
+  mutate(genome = str_remove(genome, "\\.fa$")) |>
+  left_join(taxonomy, by = "genome")
 
 ```
 
