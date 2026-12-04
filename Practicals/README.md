@@ -640,7 +640,7 @@ geNomad searches a big database of protein profiles which takes up a lot of memo
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=10G
-#SBATCH --account=project_project_2022405
+#SBATCH --account=project_2022405
 #SBATCH --bb="#BB_LUA SBF storagesize=100G path=/sbf/data"
 
 export PATH="/projappl/project_2022405/genomad-1.13.0/bin:$PATH"
